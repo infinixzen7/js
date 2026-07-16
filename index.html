@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Quest | Interactive JavaScript Academy</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Particle Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Notification Banner Container -->
+  <div id="notification-container"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="header-container">
+      <a href="#home" class="logo">
+        <span class="logo-accent">JS</span>Quest
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#home" class="nav-item active" data-section="home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#path" class="nav-item" data-section="path"><i class="fa-solid fa-map-route"></i> Learning Path</a>
+        <a href="#dashboard" class="nav-item" data-section="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#chapters" class="nav-item" data-section="chapters"><i class="fa-solid fa-book-open"></i> Chapters</a>
+        <a href="#about" class="nav-item" data-section="about"><i class="fa-solid fa-circle-info"></i> About</a>
+        <a href="#contact" class="nav-item" data-section="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <!-- XP Pill -->
+        <div class="xp-badge">
+          <i class="fa-solid fa-bolt xp-icon"></i>
+          <span id="nav-xp-count">0</span> XP
+        </div>
+        
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    
+    <!-- HOME SECTION -->
+    <section id="home" class="section-container active-section">
+      <div class="hero-split">
+        <div class="hero-left reveal">
+          <span class="badge-tag">Interactive Learning Platform</span>
+          <h1>Master <span class="gradient-text">JavaScript</span> Through Live Coding</h1>
+          <p class="hero-subtitle">Dive into standard variables, conditionals, functions, arrays, objects, and DOM manipulation. Write code directly in your browser and unlock exclusive achievements!</p>
+          <div class="hero-actions">
+            <a href="#path" class="btn btn-primary">Start Learning <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#dashboard" class="btn btn-secondary">View My Stats</a>
+          </div>
+        </div>
+        
+        <div class="hero-right reveal">
+          <div class="hero-code-card">
+            <div class="card-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="card-title">main.js</div>
+            <pre class="code-typing"><code class="language-js"><span class="token keyword">const</span> learner = {
+  name: <span class="token string">"You"</span>,
+  mission: <span class="token string">"Master JavaScript"</span>,
+  skillsReady: <span class="token boolean">true</span>
+};
+
+<span class="token keyword">if</span> (learner.skillsReady) {
+  console.log(<span class="token string">"Let's conquer the Web!"</span>);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Feature Showcase -->
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Live Playground</h3>
+          <p>Run JavaScript in real time inside our sandboxed execution editor.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+          <h3>Gamified Rewards</h3>
+          <p>Earn XP points and collect premium badges as you complete challenges.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+          <h3>Structured Roadmap</h3>
+          <p>Follow a carefully designed educational curve from basic variables to DOM control.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATH SECTION -->
+    <section id="path" class="section-container">
+      <div class="section-header reveal">
+        <h2>Your JS <span class="gradient-text">Roadmap</span></h2>
+        <p>Complete chapters sequentially to level up your programming abilities.</p>
+      </div>
+
+      <div class="path-timeline reveal">
+        <!-- Timeline SVG Line -->
+        <div class="timeline-line"></div>
+        
+        <div class="path-nodes-container" id="path-nodes-list">
+          <!-- Dynamic nodes generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="section-container">
+      <div class="section-header reveal">
+        <h2>Developer <span class="gradient-text">Dashboard</span></h2>
+        <p>Monitor your scores, badges, and learning velocity.</p>
+      </div>
+
+      <div class="dashboard-grid reveal">
+        <!-- Stats overview card -->
+        <div class="dash-card stats-overview">
+          <h3>Your Progress</h3>
+          <div class="stats-ring-container">
+            <div class="progress-ring-wrapper">
+              <svg class="progress-ring" width="160" height="160">
+                <circle class="progress-ring__circle-bg" stroke="var(--border-color)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                <circle id="dash-progress-circle" class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+              </svg>
+              <div class="progress-ring-text">
+                <span id="dash-completed-fraction">0/6</span>
+                <p>Chapters Completed</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num" id="dash-xp-value">0</div>
+              <div class="stat-lbl">Total XP</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="dash-streak-value">1</div>
+              <div class="stat-lbl">Day Streak 🔥</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges grid card -->
+        <div class="dash-card badges-card">
+          <h3>Badges Unlocked</h3>
+          <div class="badges-grid" id="dash-badges-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-footer reveal">
+        <button class="btn btn-secondary danger-btn" id="reset-progress-btn">
+          <i class="fa-solid fa-rotate-left"></i> Reset My Progress
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTERS SECTION -->
+    <section id="chapters" class="section-container">
+      <div class="chapters-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="chapters-sidebar">
+          <h3>Table of Contents</h3>
+          <ul class="chapter-nav-list" id="chapter-list-nav">
+            <!-- Populated via JS -->
+          </ul>
+        </aside>
+
+        <!-- Chapter Workspace -->
+        <div class="chapter-workspace">
+          <!-- Slide wrapper for smooth switching -->
+          <div class="chapter-container" id="current-chapter-container">
+            <!-- Dynamic Chapter Title & Content -->
+            <div class="chapter-header-box">
+              <h2 id="chapter-title">Select a Chapter</h2>
+              <p id="chapter-desc">Pick an item from the sidebar or click start in your roadmap.</p>
+            </div>
+            
+            <div class="chapter-content-body" id="chapter-text-content">
+              <!-- Content filled dynamically -->
+            </div>
+
+            <!-- Playground section -->
+            <div class="playground-wrapper">
+              <div class="playground-header">
+                <span><i class="fa-solid fa-code"></i> Interactive Code Playground</span>
+                <span class="playground-task" id="playground-task-desc">Task: Print 'I am learning JS'</span>
+              </div>
+              
+              <div class="editor-container">
+                <div class="line-numbers" id="editor-line-numbers">
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                </div>
+                <textarea id="code-editor" spellcheck="false" autocomplete="off" placeholder="// Type your JavaScript here..."></textarea>
+              </div>
+
+              <div class="playground-controls">
+                <button class="btn btn-secondary" id="reset-code-btn"><i class="fa-solid fa-arrow-rotate-left"></i> Reset Code</button>
+                <button class="btn btn-primary" id="run-code-btn"><i class="fa-solid fa-play"></i> Run & Validate</button>
+              </div>
+
+              <!-- Output terminal -->
+              <div class="terminal-container">
+                <div class="terminal-header">
+                  <span>Console Output</span>
+                  <button id="clear-console-btn" title="Clear Console"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+                <div class="terminal-body" id="console-output">
+                  <span class="terminal-placeholder">Run code to see output...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz section -->
+            <div class="quiz-section-box" id="quiz-block">
+              <div class="quiz-header">
+                <h3><i class="fa-solid fa-circle-question"></i> Check Your Understanding</h3>
+                <p>Complete this quiz to secure your chapter points and badges.</p>
+              </div>
+              <div class="quiz-questions-list" id="quiz-questions-container">
+                <!-- Dynamically populated questions -->
+              </div>
+              <div class="quiz-footer">
+                <button class="btn btn-primary" id="submit-quiz-btn"><i class="fa-solid fa-circle-check"></i> Submit Answers</button>
+                <div id="quiz-result-feedback" class="quiz-summary-alert"></div>
+              </div>
+            </div>
+
+            <!-- Navigation between chapters -->
+            <div class="chapter-bottom-nav">
+              <button class="btn btn-secondary" id="prev-chapter-btn"><i class="fa-solid fa-chevron-left"></i> Previous Chapter</button>
+              <button class="btn btn-secondary" id="next-chapter-btn">Next Chapter <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-container">
+      <div class="section-header reveal">
+        <h2>About <span class="gradient-text">JS Quest</span></h2>
+        <p>Learn what motivates us and how the platform is engineered.</p>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Gamified Education</h3>
+          <p>We believe learning programming is most effective when it feels like a game. By providing instant validation feedback, badges, and progress status tracking, we create an engaging loop that promotes retention.</p>
+        </div>
+        
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Glassmorphic Design</h3>
+          <p>Our futuristic interface operates in both Dark and Light modes. Blurring layers, smooth gradient fills, and subtle border shadows combine to yield a modern tool suited for developer environments.</p>
+        </div>
+        
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-terminal"></i></div>
+          <h3>Sandboxed Playground</h3>
+          <p>Our code playground compiles and evaluates commands directly within a secure wrapper inside your browser. No server connection is required, providing fast results and offline capability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-container">
+      <div class="section-header reveal">
+        <h2>Get in <span class="gradient-text">Touch</span></h2>
+        <p>Send feedback, report bugs, or request features directly.</p>
+      </div>
+
+      <div class="contact-wrapper reveal">
+        <form class="contact-form" id="contact-form-el">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" placeholder="Feedback or Question" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary submit-form-btn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+        <div id="contact-success-msg" class="contact-success-box">
+          <i class="fa-solid fa-circle-check success-check-icon"></i>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We will get back to you shortly.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 JS Quest Academy. Built with passion for learners worldwide.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App scripts -->
+  <script src="chapters.js"></script>
+  <script src="playground.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
